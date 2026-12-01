@@ -24,6 +24,8 @@ Its description also supports implicit invocation for requests that clearly ask 
 
 Generated artifacts follow the language of the request or project. Technical identifiers remain unchanged when translation would make them ambiguous.
 
+The handoff gives a teammate who missed the discussion the user outcome, its purpose, and evidence for acceptance. If a preference goes unanswered, the author can state a reversible default and finish. If two approved sources disagree on a permission, the author asks who may act and can deliver independent work while that decision is pending.
+
 ## Profiles and progressive disclosure
 
 - **frontend:** UI behavior, routing and URL state, client state, composition, accessibility, and client-side verification;
@@ -80,10 +82,10 @@ In a Codex message, run:
 $skill-installer Install the skill from https://github.com/d1ms1m/codex-task-authoring-skill/tree/master/skills/codex-task-authoring
 ```
 
-To pin an already published version instead of following `master`, use its tag URL (for example, `v0.1.1`):
+To pin an already published version instead of following `master`, use its tag URL (for example, `v0.1.2`):
 
 ```text
-$skill-installer Install the skill from https://github.com/d1ms1m/codex-task-authoring-skill/tree/v0.1.1/skills/codex-task-authoring
+$skill-installer Install the skill from https://github.com/d1ms1m/codex-task-authoring-skill/tree/v0.1.2/skills/codex-task-authoring
 ```
 
 The skill is available on your next turn. If it does not appear, restart Codex. See the official OpenAI [Codex skills documentation](https://developers.openai.com/codex/skills).
@@ -96,7 +98,7 @@ Codex supports standalone skills. OpenAI recommends plugins for distributing reu
 - `tests/fixtures/` — profile, ambiguity, and review forward-test inputs;
 - `tests/rubrics/task-quality.md` — observable behavioral invariants;
 - `tests/forward-test-report.md` — versioned blind forward-test evidence and the historical trigger audit;
-- `docs/releases/v0.1.1.md` — release notes and verification results;
+- [v0.1.2 release notes](docs/releases/v0.1.2.md) — changes and verification results;
 - `tests/test_repository_contract.py` — deterministic packaging and hygiene checks;
 - `docs/design.md` — historical design for the original 0.1.0 release.
 
@@ -113,10 +115,10 @@ Run the current `quick_validate.py` bundled with OpenAI's `skill-creator` agains
 
 ## Limitations
 
-- The skill cannot resolve a contract-changing conflict that is absent from authoritative sources; it asks one focused question and stops.
+- A requirement that depends on a disputed public contract stays pending until an authorized source resolves it. A request to withhold the final specification until that decision is respected.
 - It does not guarantee that community installers, model defaults, prices, product availability, or API behavior remain current.
 - It is documentation-oriented and read-only toward product code and external systems by default.
-- Version `0.1.1` uses rubric-based forward tests rather than a brittle exact-output harness. Existing unchanged command conventions can be referenced without inventing or restating every edge case; genuine contract or permission conflicts still require a focused question.
+- Model evaluations use versioned scenarios and a behavioral rubric. Results and coverage are recorded in the [forward-test report](tests/forward-test-report.md).
 
 ## Development and validation
 

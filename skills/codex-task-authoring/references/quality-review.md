@@ -4,7 +4,7 @@ Run this review before returning an authored, revised, API-delta, or review resu
 
 ## Consistency gate
 
-- Outcome appears before implementation detail.
+- Read the handoff as a colleague familiar with the project who missed the conversation. Can they identify who needs the change, why it matters, and how to verify it from the task and its named sources? Put the outcome first.
 - Scope, exclusions, target behavior, and unchanged behavior agree.
 - Explicit decisions remain present and baseline is not presented as target.
 - Existing contracts are referenced accurately; changed contracts are isolated.

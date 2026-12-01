@@ -18,7 +18,8 @@ official documentation:
 
 - https://developers.openai.com/codex/skills
 - https://developers.openai.com/api/docs/guides/latest-model.md
-- https://developers.openai.com/api/docs/guides/latest-model/gpt-6-astra.md#prompting-best-practices
+- https://learn.chatgpt.com/guides/prompting-gpt-6-2-astra
+- https://developers.openai.com/blog/time-awareness-and-async-input-for-personal-agents
 - https://github.com/openai/skills/tree/main/skills/.system/skill-creator
 
 The optional `npx skills` installation path is provided by the independent

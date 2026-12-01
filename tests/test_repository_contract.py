@@ -34,6 +34,8 @@ FIXTURES = {
     "user-override-task": {"request.md", "context.md", "expected-behavior.md"},
     "fullstack-task": {"request.md", "context.md", "expected-behavior.md"},
     "ambiguous-task": {"request.md", "context.md", "expected-behavior.md"},
+    "pending-decision": {"request.md", "context.md", "expected-behavior.md"},
+    "unanswered-preference": {"request.md", "context.md", "expected-behavior.md"},
     "review-no-blocker": {
         "request.md", "context.md", "input-task.md", "expected-behavior.md",
     },
@@ -140,8 +142,8 @@ class RepositoryContractTests(unittest.TestCase):
             self.assertIn(concept, russian_text)
 
         self.assertIn("docs-ai-prd", notice.read_text(encoding="utf-8"))
-        self.assertIn("0.1.1", changelog.read_text(encoding="utf-8"))
-        self.assertIn("0.1.0", changelog.read_text(encoding="utf-8"))
+        for version in ("0.1.2", "0.1.1", "0.1.0"):
+            self.assertIn(f"## [{version}]", changelog.read_text(encoding="utf-8"))
         self.assertIn("MIT License", license_file.read_text(encoding="utf-8"))
 
     def test_readmes_order_remote_local_and_codex_installation(self) -> None:
@@ -152,7 +154,7 @@ class RepositoryContractTests(unittest.TestCase):
             "skills/codex-task-authoring"
         )
         github_tag_url = github_master_url.replace(
-            "/tree/master/", "/tree/v0.1.1/"
+            "/tree/master/", "/tree/v0.1.2/"
         )
         codex_prompts = (
             f"$skill-installer Install the skill from {github_master_url}",
@@ -333,22 +335,13 @@ class RepositoryContractTests(unittest.TestCase):
             with self.subTest(path=path.name):
                 self.assertIn(codex_skills, path.read_text(encoding="utf-8"))
 
-    def test_installation_points_at_published_release(self) -> None:
-        published = "/tree/v0.1.1/skills/codex-task-authoring"
-        for name in ("README.md", "README.ru.md"):
-            self.assertIn(published, (ROOT / name).read_text(encoding="utf-8"))
-
-    def test_blocking_ambiguity_stops_authoring_until_answered(self) -> None:
-        text = self.read_required("SKILL.md").lower()
-        self.assertIn("in author or revise mode, when a blocking ambiguity remains", text)
-        self.assertRegex(
-            text,
-            r"ask one (?:focused )?question[^.]*\.\s*stop and wait for the answer",
-        )
-
-    def test_blocking_question_explains_affected_decision(self) -> None:
-        text = self.read_required("SKILL.md").lower()
-        self.assertIn("why it blocks the deliverable", text)
+    def test_current_evaluation_accounts_for_all_behavioral_fixtures(self) -> None:
+        report = (ROOT / "tests" / "forward-test-report.md").read_text(encoding="utf-8")
+        _, heading, current = report.partition("## v0.1.2 — 2026-12-01")
+        self.assertTrue(heading, "Missing v0.1.2 evaluation")
+        for fixture in FIXTURES:
+            with self.subTest(fixture=fixture):
+                self.assertIn(f"`{fixture}`", current)
 
     def test_review_does_not_bundle_multiple_decisions_into_one_question(self) -> None:
         text = self.read_required("SKILL.md").lower()

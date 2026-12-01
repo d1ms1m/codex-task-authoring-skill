@@ -21,6 +21,8 @@ Score each applicable invariant as pass or fail and cite evidence from the produ
 - API delta contains only missing or changed backend capabilities.
 - A materially contract-changing unknown produces one focused blocking question.
 - A safe non-blocking unknown becomes a labeled assumption rather than an interruption.
+- An unanswered preference allows a disclosed reversible choice. A required decision holds dependent work while independently usable results can be delivered within the requested format.
+- A teammate who missed the conversation can identify the audience, purpose, and evidence for acceptance from the handoff.
 - Two competent implementers would deliver equivalent observable behavior and contracts.
 
 ## Profile behavior

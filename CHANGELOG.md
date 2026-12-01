@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here.
 
+## [0.1.2] - 2026-12-01
+
+- Clarified how to complete independent work while a required decision is pending. An unanswered optional preference can use a disclosed, reversible default.
+- Added a handoff check for an engineer who missed the original discussion, plus two fixtures covering the different consequences of an unanswered question.
+- Updated the guidance for GPT-6.2 Astra and Sol. See the [release notes](docs/releases/v0.1.2.md) and [behavioral evaluations](tests/forward-test-report.md).
+
 ## [0.1.1] - 2026-09-28
 
 ### Fixed

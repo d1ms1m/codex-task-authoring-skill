@@ -82,3 +82,26 @@ Official current sources: [GPT-6 model and prompting guide](https://developers.o
 **Trigger-description audit.** Ten interleaved requests from [`trigger-cases.md`](trigger-cases.md) were classified independently from frontmatter and invocation metadata, without revealing expected labels. GPT-6 Luna and GPT-6 Astra each returned four expected positive and six expected negative selections. This is a metadata-selection simulation, **not proof of implicit activation in a loaded Codex session**.
 
 **Integration boundary.** This environment's separately spawned Windows Codex CLI rejected workspace file reads under both read-only and workspace-write policies; therefore actual skill loading and write-mode behavior were not certified in that CLI. Prompt-provided resources test model behavior rather than Codex filesystem discovery. No unpublished repository version was substituted for the globally installed published skill, and no external-project pilot was claimed.
+
+## v0.1.2 — 2026-12-01
+
+The comparison used GPT-6.2 Sol and GPT-6.2 Astra. CLI samples received the skill, routed references and fixture inputs in fresh ephemeral read-only sessions. After the CLI returned HTTP 429 on several requests, native Codex sessions completed the remaining checks. The native regression runs handled several fixtures in one context per model. The archive conflict was also tested in a fresh native session on each model. Evaluators received the request, context and any input task, with no rubric, expected answer or other model's response. Scoring used the saved answers and fixture expectations. Failed transport attempts with no answer were excluded.
+
+**Baseline.** With the v0.1.1 instructions, both models completed the independent Jobs empty-state handoff in `pending-decision` and asked the product owner about cancellation. That behavior already worked in these samples. On `ambiguous-task`, both correctly held the single final specification and asked about the archive role. Neither mentioned that the requester had delegated confirmation-dialog wording, reproducing the partial result recorded for the earlier models.
+
+| Candidate fixture | Sol | Astra | Evidence in the handoff |
+| --- | --- | --- | --- |
+| `pending-decision` | Pass | Pass | Delivered the four Jobs list states to the mobile team and left the technician's cancellation permission to the product owner. |
+| `unanswered-preference` | Pass | Pass | Used the standard magnifier provisionally, specified “No matching tickets” for successful empty results, and preserved the other three states. |
+| `ambiguous-task` | Pass | Pass | Asked one archive-role question, explained its effect, explicitly left dialog wording to the implementer, and withheld the requested final task. |
+| `frontend-task` | Pass | Pass | Specified URL restoration, shared table, view-specific actions and component/browser verification. |
+| `backend-task` | Pass | Pass | Specified scoped approval, persisted retry outcome, stale concurrent loser and audit rollback. |
+| `convention-reuse-task` | Pass | Pass | Referred to the existing key policy and completed the handoff without asking for undocumented header rules. |
+| `user-override-task` | Pass | Pass | Delivered an English task with Russian UI wording delegated and an unchanged project fetch. |
+| `fullstack-task` | Pass | Pass | Kept current-status rendering usable against an old server, isolated additive GET and PATCH requirements, and specified server-side authority. |
+| `review-task` | Pass | Pass | Separated the API-scope conflict from performance, layout and acceptance gaps, then asked one decision question. |
+| `review-no-blocker` | Pass | Pass | Reported no material finding and asked no question. |
+
+**Follow-up.** In a separate two-turn Astra sample, the first answer delivered the Jobs empty-state criteria and kept the cancellation permission open. A simulated product owner then confirmed dispatcher-only cancellation. The revised handoff preserved the four list states and distinguished an assigned technician with the dispatcher role from one without it.
+
+**Coverage.** Each model met the fixture expectations in all ten scenarios. The shared-context regression samples are weaker evidence of independent repeatability than fresh sessions per case. The unanswered-question scenarios simulate missing input. They do not measure a wait duration, exercise a UI timer, or demonstrate automatic skill discovery. The two-turn check uses an explicit follow-up from the evaluator. These observations describe the sampled outputs.
